@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "telegram-mtproto-media-cli"
+version = "0.1.0"
+description = "CLI for scanning, downloading, and locally streaming Telegram MTProto media."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "tgdl contributors" }]
+dependencies = [
+  "fastapi>=0.115.0",
+  "python-dotenv>=1.0.1",
+  "telethon>=1.36.0",
+  "typer>=0.12.3",
+  "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27.0",
+  "pytest>=8.2.0",
+  "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+tgdl = "tgdl.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tgdl"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
